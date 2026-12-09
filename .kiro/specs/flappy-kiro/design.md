@@ -19,4 +19,4 @@ Una página de HTML, CSS y JavaScript, sin dependencias en tiempo de ejecución.
 - Un choque detiene el juego antes de sumar cualquier punto de ese mismo paso.
 - Reiniciar restablece el marcador, las tuberías y la posición.
 - Una pantalla vertical conserva el área de juego sin recortar el marcador.
-- La referencia visual del taller sigue pendiente; el diseño gráfico no es definitivo.
+- Usar `img/example-ui.png` como referencia visual y `app/assets/` como fuente de sprites y audio; el juego se implementará en `app/`.

@@ -25,7 +25,7 @@ Crear un juego retro para navegador. El escenario avanza continuamente y el juga
 
 ## Requisito 4. Apariencia retro
 1. Flappy Kiro debe distinguir claramente el fantasma, el escenario, las tuberías y el marcador, tanto en escritorio como en una pantalla táctil vertical.
-2. La diapositiva menciona `img/example-ui.png`; esa imagen de referencia no venía adjunta. La paleta y los detalles visuales quedan provisionales hasta recibirla.
+2. Al diseñar el juego, Flappy Kiro debe tomar como referencia visual la imagen oficial del laboratorio en `img/example-ui.png`.
 
 ## Fuera de alcance del laboratorio
 Multijugador, registro de usuarios, servicios en la nube y publicación. Este primer paso no implementa el juego.
