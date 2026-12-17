@@ -23,6 +23,8 @@ Flappy Kiro is a browser-based retro endless-scroller game. The player controls 
 | **Terminal velocity** | The maximum downward speed Ghosty can reach; velocity is clamped to this value each tick |
 | **Momentum** | The accumulated vertical velocity carried forward each tick; it is never reset between ticks except by an Impulse |
 | **Render interpolation** | Linear interpolation of Ghosty's drawn position between the previous and current simulation tick position, weighted by the fraction of the current tick that has elapsed |
+| **Cloud layer** | A set of cloud shapes that share the same scroll speed and opacity, representing one depth plane of the background |
+| **Parallax scrolling** | A technique where background Cloud layers at different depths scroll at different speeds — slower layers appear further away, faster layers appear closer — creating the illusion of depth |
 | **Canvas** | The HTML `<canvas>` element used to render the game world |
 | **HUD** | The heads-up display area showing Score and High Score |
 
@@ -140,7 +142,7 @@ Flappy Kiro is a browser-based retro endless-scroller game. The player controls 
 
 7.2 THE Flappy Kiro game SHALL render pipe pairs as solid green rectangles with a darker green cap on the open end, matching the style in `img/example-ui.png`.
 
-7.3 THE Flappy Kiro game SHALL render the background as a light blue color with decorative white cloud shapes, matching the sketch-style aesthetic of `img/example-ui.png`.
+7.3 THE Flappy Kiro game SHALL render the background as a light blue color with two Cloud layers that scroll continuously from right to left using Parallax scrolling: a far layer of larger clouds that scrolls slowly and is rendered at low opacity, and a near layer of smaller clouds that scrolls faster and is rendered at higher opacity. Both layers SHALL wrap seamlessly when a cloud exits the left edge of the Canvas.
 
 7.4 THE Flappy Kiro game SHALL render the HUD on a dark semi-transparent bar at the bottom of the viewport, clearly legible on all background colors.
 

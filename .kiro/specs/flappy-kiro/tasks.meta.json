@@ -1,0 +1,417 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `app/index.html` with a `<canvas id=\"game\">` element, a `<script src=\"game.js\" type=\"module\">` tag, and CSS that sizes the canvas to `100vmin` width while keeping auto height so it scales to the viewport without cropping.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862416790
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862424703
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862798334
+      }
+    ],
+    "1.2 Create `app/game.js` with the nested `CONFIG` object structured into six sub-objects: `canvas` (width, height), `sim` (tickMs, dtCapMs), `physics` (gravity, ascentVel, terminalVel), `ghost` (width, height, startX), `pipes` (speed, width, gap, spacing, gapMinY, gapMaxY), `clouds` (far and near sub-objects each with speed, alpha, count, minW, maxW), and `render` (skyColor, pipeColor, pipeCapColor, hudBackground, hudFont, hudTextColor, cloudColor, cloudAspect, overlayFont, overlaySubFont). Include inline comments documenting units and the physics rationale (peak height ≈ 81 px, hang-time ≈ 18 ticks). No component may store a local copy of a CONFIG value — all reads go through the CONFIG object.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862416849
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862431594
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862800745
+      }
+    ],
+    "1.3 Implement `loadAssets()` that returns a Promise resolving when `ghosty.png`, `jump.wav`, and `game_over.wav` are decoded. Log a warning and use a programmatic fallback if any asset fails.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862416879
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862435766
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862803112
+      }
+    ],
+    "2.1 Define the `GameState` enum (`READY`, `PLAYING`, `GAME_OVER`) and a `state` variable. Implement `transitionTo(newState)` that handles all valid transitions.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862416904
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862808131
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796864776721
+      }
+    ],
+    "2.2 Implement the fixed-timestep `gameLoop(timestamp)` function using `requestAnimationFrame`. Accumulate elapsed time, cap `dt` at `CONFIG.sim.dtCapMs` per frame to handle tab-switch jumps, and call `tick()` for each `CONFIG.sim.tickMs` step. Compute `alpha = accum / CONFIG.sim.tickMs` after the tick loop and pass it to `render(alpha)`.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862416924
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862811483
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796864779831
+      }
+    ],
+    "3.1 Implement the `Ghost` class with `x`, `y`, `vy`, and `prevY` properties. `reset()` sets `y` to `CONFIG.canvas.height / 2 - CONFIG.ghost.height / 2`, `vy = 0`, `prevY = y`. `applyImpulse()` sets `vy = CONFIG.physics.ascentVel` (never adds to it). `update()` snapshots `prevY = y`, then adds `CONFIG.physics.gravity` to `vy` (momentum accumulation), clamps `vy` to `CONFIG.physics.terminalVel` for downward speed only (`Math.min`), then advances `y += vy`. `getDrawY(alpha)` returns `prevY + (y - prevY) * alpha`. `getBounds()` returns the AABB using `CONFIG.ghost.width` / `CONFIG.ghost.height` and the authoritative `y` (never `getDrawY`).": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862416963
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862815483
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796864783172
+      }
+    ],
+    "4.1 Implement `InputManager` that listens for `keydown` / `keyup` Space and `touchstart` on the canvas. Set `pendingImpulse = true` on the leading edge only (suppress key-repeat using `keyHeld`). Provide a `consume()` method that returns and clears `pendingImpulse`.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862416988
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862818577
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796864785171
+      }
+    ],
+    "5.1 Implement `PipeManager` with `reset()`, `update()`, `spawn()`, and `getPipes()`. `spawn()` picks a random `gapCenterY` between `GAP_MIN_Y` and `GAP_MAX_Y`. `update()` moves all pipes left by `PIPE_SPEED`, removes pipes that have fully exited the left edge, and spawns a new pipe when the rightmost pipe's `x` falls below `LOGICAL_WIDTH - PIPE_SPACING`.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862417012
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862821694
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796864788266
+      }
+    ],
+    "6.1 Implement `checkCollision(ghost, pipes)` using AABB intersection against both pipe rectangles (top and bottom) for each pipe pair, and check for out-of-bounds (above 0 or below LOGICAL_HEIGHT).": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862417036
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796864795599
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796900090828
+      }
+    ],
+    "6.2 Implement `ScoreTracker` with `score`, `highScore`, `reset()` (resets score only), and `tryScore(pipe, ghostX)` that sets `pipe.scored = true` and increments `score` exactly once when `ghostX > pipe.x + PIPE_WIDTH && !pipe.scored`. Update `highScore` whenever `score > highScore`.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862417056
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796864798285
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796900092936
+      }
+    ],
+    "7.1 Wire `Ghost`, `PipeManager`, `CloudLayer` instances, `CollisionDetector`, `ScoreTracker`, and `InputManager` together inside `tick()`. Order of operations: (1) update ghost, (2) update pipes, (3) update both cloud layers, (4) check collision — if true call `transitionTo(GAME_OVER)` and return, (5) score pipes, (6) consume input and apply impulse if pending.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862417080
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796900100217
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796900124008
+      }
+    ],
+    "7.2 On `transitionTo(GAME_OVER)`, play the game-over sound. On `applyImpulse()`, play the jump sound. Guard each `play()` call so it does not throw if the asset failed to load.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862417099
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796900104123
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796900126563
+      }
+    ],
+    "8.1 Implement the `CloudLayer` class and `drawBackground()`. Pass `CONFIG.clouds.far` or `CONFIG.clouds.near` to the constructor — the class must not hardcode any values. `CloudLayer` constructor distributes `config.count` clouds evenly across `CONFIG.canvas.width` at startup. Each cloud height is `w * CONFIG.render.cloudAspect`. `update()` advances each cloud left by `config.speed` per tick; when `cloud.x + cloud.w < 0` wrap to `CONFIG.canvas.width + random(0, 40)` with a fresh random width and Y. `draw(ctx)` saves context, sets `globalAlpha = config.alpha`, fills each cloud as a rounded rect using `CONFIG.render.cloudColor`, then restores. `drawBackground()` fills the canvas with `CONFIG.render.skyColor`, then calls `farLayer.draw()`, then `nearLayer.draw()`. Both layers must call `reset()` on game restart.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862417123
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796900135454
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1797305582488
+      }
+    ],
+    "8.2 Implement `drawPipes(pipes)`: for each pipe pair draw a solid green body rectangle and a slightly darker green cap rectangle on the open end of each pipe, matching the style in the reference screenshot.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862417146
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796900139506
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1797305585390
+      }
+    ],
+    "9.1 Implement `drawGhost(ghost, alpha)`: compute `drawY = ghost.getDrawY(alpha)` and draw the `ghosty.png` image scaled to `GHOST_WIDTH × GHOST_HEIGHT` at `(ghost.x, drawY)`. Never pass `alpha` to collision or scoring logic.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862417171
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796900142751
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1797305588603
+      }
+    ],
+    "9.2 Implement `drawHUD()`: draw a dark semi-transparent rectangle at the bottom of the logical canvas and render the text `\"Score: N | High: N\"` in white using a pixel/retro-style font.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862417194
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796900145398
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1797305591395
+      }
+    ],
+    "9.3 Implement `drawOverlay()`: when `state === READY` draw the title \"Flappy Kiro\" and the hint \"Press Space or Tap to start\" centered on the canvas. When `state === GAME_OVER` draw the final score, the high score, and \"Press Space or Tap to restart\".": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862417217
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796900149925
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1797305594493
+      }
+    ],
+    "10.1 On `transitionTo(READY)` from `GAME_OVER`, call `ghost.reset()`, `pipeManager.reset()`, `farLayer.reset()`, `nearLayer.reset()`, and `scoreTracker.reset()` so pipes and clouds are cleared, Ghosty is at the start position, and score is 0 while high score is preserved.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862417241
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1797305605945
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1797305641242
+      }
+    ],
+    "11.1 Set `canvas.width = CONFIG.LOGICAL_WIDTH` and `canvas.height = CONFIG.LOGICAL_HEIGHT` once at startup. Use CSS to scale the canvas element to fit the viewport. Add a `resize` event listener that updates the CSS size without touching canvas pixel dimensions.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862417263
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1797305602708
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1797305643900
+      }
+    ],
+    "12.1 Open `app/index.html` in a browser and manually verify: (a) start screen shows title and score 0, (b) Space/tap starts the game and applies an impulse, (c) each pipe pair passed increments the score by 1, (d) hitting a pipe or boundary triggers game over with the correct score shown, (e) restarting resets score to 0 and clears pipes, (f) high score persists across restarts, (g) the game is playable on a mobile viewport in portrait orientation.": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862417283
+      },
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1797305652234
+      }
+    ],
+    "1. Project scaffold and asset wiring": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796862803135
+      }
+    ],
+    "2. State machine and game loop": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796864779854
+      }
+    ],
+    "3. Ghost physics": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796864783191
+      }
+    ],
+    "4. Input handling": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796864785196
+      }
+    ],
+    "5. Pipe obstacle system": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796864788314
+      }
+    ],
+    "6. Collision detection and scoring": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796900092965
+      }
+    ],
+    "7. Game tick integration": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1796900126588
+      }
+    ],
+    "8. Renderer — background and pipes": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1797305585418
+      }
+    ],
+    "9. Renderer — ghost, HUD, and overlays": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1797305594528
+      }
+    ],
+    "10. Restart and session persistence": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1797305641298
+      }
+    ],
+    "11. Responsive canvas scaling": [
+      {
+        "executionId": "f1b41d7d-176e-4177-97d2-7122553ac845",
+        "chatSessionId": "sess_dbdd89b8-1cf8-4c43-a4f8-1e2df29a5a4b",
+        "timestamp": 1797305643962
+      }
+    ]
+  }
+}
